@@ -1,0 +1,14 @@
+{
+    "name": "kafka-express-demo",
+    "version": "1.0.0",
+    "description": "A demo application showing Kafka pub/sub with Express",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "kafkajs": "^2.2.4",
+        "body-parser": "^1.20.2"
+    }
+}

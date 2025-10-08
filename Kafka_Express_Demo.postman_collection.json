@@ -1,0 +1,216 @@
+{
+    "info": {
+        "_postman_id": "b8b7e3d2-5c1a-4e3f-8d5c-9b2e3f4c5d6a",
+        "name": "Kafka Express Demo",
+        "description": "Collection for testing Kafka messaging system",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Topic Management",
+            "item": [
+                {
+                    "name": "Get Topic Types",
+                    "request": {
+                        "method": "GET",
+                        "url": "http://localhost:3001/api/messages/topic-types",
+                        "description": "Get all available topic types"
+                    }
+                },
+                {
+                    "name": "Configure Topic",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/topic-config",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"topicName\": \"custom-events\",\n    \"config\": {\n        \"type\": \"broadcast\",\n        \"partitions\": 3,\n        \"retention\": \"24h\"\n    }\n}"
+                        },
+                        "description": "Configure a new topic with specific settings"
+                    }
+                },
+                {
+                    "name": "Get Topic Configuration",
+                    "request": {
+                        "method": "GET",
+                        "url": "http://localhost:3001/api/messages/topic-config/custom-events",
+                        "description": "Get configuration for a specific topic"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "User Subscriptions",
+            "item": [
+                {
+                    "name": "Subscribe User to Topics",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/subscribe",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": \"user123\",\n    \"topics\": [\"user-events\", \"notifications\"]\n}"
+                        },
+                        "description": "Subscribe a user to one or more topics"
+                    }
+                },
+                {
+                    "name": "Unsubscribe User from Topics",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/unsubscribe",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": \"user123\",\n    \"topics\": [\"notifications\"]\n}"
+                        },
+                        "description": "Unsubscribe a user from specific topics"
+                    }
+                },
+                {
+                    "name": "Get User Subscriptions",
+                    "request": {
+                        "method": "GET",
+                        "url": "http://localhost:3001/api/messages/subscriptions/user123",
+                        "description": "Get all topics a user is subscribed to"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Messaging",
+            "item": [
+                {
+                    "name": "Broadcast Message",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/broadcast",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"topic\": \"user-events\",\n    \"message\": {\n        \"type\": \"announcement\",\n        \"title\": \"System Update\",\n        \"content\": \"System maintenance scheduled for tomorrow\",\n        \"priority\": \"high\"\n    }\n}"
+                        },
+                        "description": "Broadcast a message to all subscribers of a topic"
+                    }
+                },
+                {
+                    "name": "Send to Specific Users",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/send",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userIds\": [\"user123\", \"user456\"],\n    \"topic\": \"notifications\",\n    \"message\": {\n        \"type\": \"personal\",\n        \"title\": \"Account Update\",\n        \"content\": \"Please verify your email address\",\n        \"priority\": \"medium\"\n    }\n}"
+                        },
+                        "description": "Send a message to specific users"
+                    }
+                },
+                {
+                    "name": "Send User Event (Legacy)",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/user-event",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"message\": {\n        \"type\": \"user_action\",\n        \"action\": \"login\",\n        \"userId\": \"user123\",\n        \"timestamp\": \"2025-10-08T10:00:00Z\"\n    }\n}"
+                        },
+                        "description": "Send a user event (legacy endpoint)"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Example Scenarios",
+            "item": [
+                {
+                    "name": "News Broadcast",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/broadcast",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"topic\": \"news\",\n    \"message\": {\n        \"type\": \"breaking_news\",\n        \"title\": \"Breaking News\",\n        \"content\": \"Important update for all users!\",\n        \"category\": \"system\",\n        \"priority\": \"high\",\n        \"timestamp\": \"2025-10-08T10:00:00Z\"\n    }\n}"
+                        },
+                        "description": "Example of broadcasting a news update"
+                    }
+                },
+                {
+                    "name": "Personal Alert",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/send",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userIds\": [\"user123\"],\n    \"topic\": \"alerts\",\n    \"message\": {\n        \"type\": \"security_alert\",\n        \"title\": \"Security Alert\",\n        \"content\": \"New login detected from unknown device\",\n        \"priority\": \"high\",\n        \"requiresAction\": true,\n        \"timestamp\": \"2025-10-08T10:00:00Z\"\n    }\n}"
+                        },
+                        "description": "Example of sending a personal alert"
+                    }
+                },
+                {
+                    "name": "Data Stream Event",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:3001/api/messages/broadcast",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"topic\": \"data-stream\",\n    \"message\": {\n        \"type\": \"metrics\",\n        \"data\": {\n            \"cpu\": 75,\n            \"memory\": 85,\n            \"disk\": 60\n        },\n        \"timestamp\": \"2025-10-08T10:00:00Z\"\n    }\n}"
+                        },
+                        "description": "Example of sending system metrics"
+                    }
+                }
+            ]
+        }
+    ]
+}
